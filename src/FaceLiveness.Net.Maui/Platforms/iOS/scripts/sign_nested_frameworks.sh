@@ -27,10 +27,7 @@ FRAMEWORKS="${APP_BUNDLE}/Frameworks"
 for name in \
   FaceLivenessBridge \
   FaceLivenessKit \
-  facerecognitionsdk \
-  FacePluginSDK \
-  FacePPlugin \
-  FaceDetect
+  facerecognitionsdk
 do
   sign_framework "${FRAMEWORKS}/${name}.framework"
 done

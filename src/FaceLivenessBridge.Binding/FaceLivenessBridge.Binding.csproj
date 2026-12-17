@@ -28,11 +28,9 @@
 	</ItemGroup>
 
 	<!--
-		Device ios-arm64 *.framework slices (Recognition MAUI pattern). fp_releases.py extracts
-		xcframeworks from runtime.zip / bridge.zip then slices them here. Referencing flat
-		frameworks avoids XCFramework extract races that leave codesign looking at missing paths.
-		Each is Exists()-gated so a clean checkout still restores; the app's CheckIosRuntime fails
-		with a named message listing whichever are missing.
+		The bridge is the sliced ios-arm64 *.framework copies. The engine is
+		facerecognitionsdk.xcframework. Each is Exists()-gated so a clean checkout still
+		restores; the app's CheckIosRuntime fails with a named message listing whichever are missing.
 	-->
 	<ItemGroup>
 		<NativeReference Include="..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FaceLivenessBridge.framework"
@@ -47,26 +45,8 @@
 			<SmartLink>False</SmartLink>
 			<ForceLoad>True</ForceLoad>
 		</NativeReference>
-		<NativeReference Include="..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\facerecognitionsdk.framework"
-		                 Condition="Exists('..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\facerecognitionsdk.framework')">
-			<Kind>Framework</Kind>
-			<SmartLink>False</SmartLink>
-			<ForceLoad>True</ForceLoad>
-		</NativeReference>
-		<NativeReference Include="..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FacePluginSDK.framework"
-		                 Condition="Exists('..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FacePluginSDK.framework')">
-			<Kind>Framework</Kind>
-			<SmartLink>False</SmartLink>
-			<ForceLoad>True</ForceLoad>
-		</NativeReference>
-		<NativeReference Include="..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FacePPlugin.framework"
-		                 Condition="Exists('..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FacePPlugin.framework')">
-			<Kind>Framework</Kind>
-			<SmartLink>False</SmartLink>
-			<ForceLoad>True</ForceLoad>
-		</NativeReference>
-		<NativeReference Include="..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FaceDetect.framework"
-		                 Condition="Exists('..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\FaceDetect.framework')">
+		<NativeReference Include="..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\facerecognitionsdk.xcframework"
+		                 Condition="Exists('..\FaceLiveness.Net.Maui\Platforms\iOS\Frameworks\facerecognitionsdk.xcframework')">
 			<Kind>Framework</Kind>
 			<SmartLink>False</SmartLink>
 			<ForceLoad>True</ForceLoad>

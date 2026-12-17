@@ -1,19 +1,15 @@
 # iOS frameworks
 
-Six bundles belong here and **none of them are in git**. `python3 run_ios.py` downloads
-`runtime.zip` + `bridge.zip` and slices the ios-arm64 `.framework` copies the binding links.
+Three bundles belong here and **none of them are in git**. `python3 run_ios.py` downloads
+`runtime.zip` + `bridge.zip`. It slices the bridge to ios-arm64 `.framework` copies. The engine stays `facerecognitionsdk.xcframework`.
 
 | Bundle | What it is | Source |
 | ------ | ---------- | ------ |
 | `FaceLivenessBridge.framework` | The Objective-C face of the native liveness screens | `bridge.zip` on the [FaceLivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceLivenessDetection-iOS/releases/latest) |
 | `FaceLivenessKit.framework` | The engine lifecycle the bridge calls | the same `bridge.zip` |
-| `facerecognitionsdk.framework` | The engine wrapper | `runtime.zip` on the [FaceRecognition-LivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) |
-| `FacePluginSDK.framework` | Vendor runtime the wrapper links | the same `runtime.zip` |
-| `FacePPlugin.framework` | Vendor runtime the wrapper links (from `FacePlugin.xcframework`) | the same `runtime.zip` |
-| `FaceDetect.framework` | Vendor detector the wrapper links | the same `runtime.zip` |
+| `facerecognitionsdk.xcframework` | The engine | `runtime.zip` on the [FaceRecognition-LivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest) |
 
-Archives also drop the parent `.xcframework` trees; `fp_releases.py` always re-slices the
-device frameworks the binding project references (same pattern as Face-Recognition MAUI).
+`fp_releases.py` re-slices the bridge xcframeworks to the device `.framework` copies the binding project references. The engine is linked as the xcframework.
 
 A usable bridge must contain a real Mach-O (`FaceLivenessBridge.framework/FaceLivenessBridge`).
 An Info.plist-only stub (from a failed `xcodebuild -create-xcframework` without
@@ -47,4 +43,4 @@ cp -R build/xcframeworks/FaceLivenessBridge.xcframework \
 app only runs on a physical phone.
 
 `src/FaceLivenessBridge.Binding/` binds the bridge; the app's build fails with a named list if any
-of the six is missing, so a missing runtime is reported before the compiler runs.
+of the three is missing, so a missing runtime is reported before the compiler runs.

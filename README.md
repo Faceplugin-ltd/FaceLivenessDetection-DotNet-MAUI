@@ -142,20 +142,17 @@ All three are downloads — nothing has to be built:
 Unzip `liveness-libs.zip` and put both AARs in the folder above, beside the engine.
 `Platforms/Android/libs/README.md` has the exact paths.
 
-On iOS, six bundles:
+On iOS, three bundles:
 
 ```text
-src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FaceLivenessBridge.xcframework
-src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FaceLivenessKit.xcframework
-src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/facerecognitionsdk.framework
-src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FacePluginSDK.xcframework
-src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FacePlugin.xcframework
-src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FaceDetect.xcframework
+src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FaceLivenessBridge.framework
+src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/FaceLivenessKit.framework
+src/FaceLiveness.Net.Maui/Platforms/iOS/Frameworks/facerecognitionsdk.xcframework
 ```
 
 The first two ship as `bridge.zip` on the
 [FaceLivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceLivenessDetection-iOS/releases/latest).
-The other four are the engine, as `runtime.zip` on the
+The engine is `facerecognitionsdk.xcframework` in `runtime.zip` on the
 [FaceRecognition-LivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest).
 Unzip both into the folder above.
 

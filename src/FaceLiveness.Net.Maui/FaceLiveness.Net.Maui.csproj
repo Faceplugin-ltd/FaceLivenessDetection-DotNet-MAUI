@@ -32,7 +32,7 @@
 
 	<!--
 		Android. The app launches the NATIVE liveness screens, so it binds the two libraries the
-		native app is built from, plus the engine they call. All three are vendor-sized binaries
+		native app is built from, plus the engine they call. All three are large binaries
 		kept out of git — see Platforms/Android/libs/README.md.
 	-->
 	<PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-android'">
@@ -103,23 +103,19 @@
 		Face-LivenessDetection-iOS's Swift screens, built there with `scripts/build_bridge.sh`. The
 		binding project owns the NativeReferences; referencing both here would link them twice.
 
-		Six bundles belong in Platforms/iOS/Frameworks and none are in git — see its README.md.
+		Three bundles belong in Platforms/iOS/Frameworks and none are in git — see its README.md.
 	-->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0-ios'">
 		<ProjectReference Include="..\FaceLivenessBridge.Binding\FaceLivenessBridge.Binding.csproj" />
 	</ItemGroup>
 
 	<!--
-		Binding links the sliced ios-arm64 *.framework copies (Recognition MAUI pattern).
-		fp_releases.py still downloads the xcframeworks / bridge.zip, then slices them.
+		The bridge is sliced to ios-arm64 *.framework copies. The engine is facerecognitionsdk.xcframework.
 	-->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net8.0-ios'">
 		<_FaceLivenessIosFramework Include="FaceLivenessBridge.framework" />
 		<_FaceLivenessIosFramework Include="FaceLivenessKit.framework" />
-		<_FaceLivenessIosFramework Include="facerecognitionsdk.framework" />
-		<_FaceLivenessIosFramework Include="FacePluginSDK.framework" />
-		<_FaceLivenessIosFramework Include="FacePPlugin.framework" />
-		<_FaceLivenessIosFramework Include="FaceDetect.framework" />
+		<_FaceLivenessIosFramework Include="facerecognitionsdk.xcframework" />
 	</ItemGroup>
 
 	<!--
@@ -137,8 +133,8 @@
 				Condition="Exists('Platforms\iOS\Frameworks\FaceLivenessBridge.framework') And !Exists('Platforms\iOS\Frameworks\FaceLivenessBridge.framework\FaceLivenessBridge')" />
 			<_FaceLivenessIosStub Include="FaceLivenessKit.framework"
 				Condition="Exists('Platforms\iOS\Frameworks\FaceLivenessKit.framework') And !Exists('Platforms\iOS\Frameworks\FaceLivenessKit.framework\FaceLivenessKit')" />
-			<_FaceLivenessIosStub Include="FaceDetect.framework"
-				Condition="Exists('Platforms\iOS\Frameworks\FaceDetect.framework') And !Exists('Platforms\iOS\Frameworks\FaceDetect.framework\FaceDetect')" />
+			<_FaceLivenessIosStub Include="facerecognitionsdk.xcframework"
+				Condition="Exists('Platforms\iOS\Frameworks\facerecognitionsdk.xcframework') And !Exists('Platforms\iOS\Frameworks\facerecognitionsdk.xcframework\ios-arm64\facerecognitionsdk.framework\facerecognitionsdk')" />
 		</ItemGroup>
 		<Error Condition="'@(_FaceLivenessIosMissing)' != ''"
 		       Text="Missing from Platforms/iOS/Frameworks: @(_FaceLivenessIosMissing, ', '). Run python3 run_ios.py (downloads runtime.zip + bridge.zip) or see Platforms/iOS/Frameworks/README.md." />
